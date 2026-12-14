@@ -1,0 +1,4 @@
+{%- comment -%} A note is one text, or a list of "Label: text" lines; each starts with a dash; a single note has none. Lists show on the Portfolio page only. {%- endcomment -%}
+{%- if include.note.first -%}
+  {%- if include.full -%}<ul class="notes">{% for line in include.note %}{% if line.first %}{% for pair in line %}<li>{{ pair[0] }}: {{ pair[1] }}</li>{% endfor %}{% else %}<li>{{ line }}</li>{% endif %}{% endfor %}</ul>{%- endif -%}
+{%- elsif include.note -%}<ul class="notes"><li>{{ include.note }}</li></ul>{%- endif -%}

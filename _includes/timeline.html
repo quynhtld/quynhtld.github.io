@@ -1,0 +1,21 @@
+{%- comment -%} An entry with a place lists its roles, each with a dot and a date. One role can be written straight on the entry. {%- endcomment -%}
+<ul class="timeline">
+{% for e in include.entries limit: include.limit %}
+  {%- assign name = e.place | default: e.title %}
+  {%- assign single = false %}{% if e.place and e.title and e.roles == nil %}{% assign single = true %}{% endif %}
+  {%- assign when = nil %}{% if e.roles == nil and single == false %}{% assign when = e.time %}{% endif %}
+  <li>
+    {% if when or e.logo %}<p class="time">{{ when | replace: ' - ', ' – ' }}{% if e.logo %}<img class="logo" src="{{ e.logo | relative_url }}" alt="">{% endif %}</p>{% endif %}
+    <div>
+      <p class="title">{% if e.link %}<a href="{{ e.link }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</p>
+      {% if e.roles and e.title and e.place %}<p class="role">{{ e.title }}</p>{% endif %}
+      {% unless single %}{% include note.html note=e.note full=include.full %}{% endunless %}
+    </div>
+    {% if single %}<ul class="roles">
+      {% include role.html role=e full=include.full %}
+    </ul>{% elsif e.roles %}<ul class="roles">
+      {% for r in e.roles %}{% include role.html role=r full=include.full %}{% endfor %}
+    </ul>{% endif %}
+  </li>
+{% endfor %}
+</ul>

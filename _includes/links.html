@@ -1,0 +1,7 @@
+{%- comment -%} Until assets/cv.pdf exists, the CV link opens the Portfolio page. {%- endcomment -%}
+{%- assign cv = site.static_files | where: 'path', '/assets/cv.pdf' | first -%}
+{% if site.email %}<li><a href="mailto:{{ site.email }}">{% if include.icons %}{% include icon.html name='email' %}{% endif %}Email</a></li>{% endif %}
+{% if site.github %}<li><a href="https://github.com/{{ site.github }}">{% if include.icons %}{% include icon.html name='github' %}{% endif %}GitHub</a></li>{% endif %}
+{% if site.linkedin %}<li><a href="{{ site.linkedin }}">{% if include.icons %}{% include icon.html name='linkedin' %}{% endif %}LinkedIn</a></li>{% endif %}
+{% if site.scholar %}<li><a href="{{ site.scholar }}">{% if include.icons %}{% include icon.html name='scholar' %}{% endif %}Google Scholar</a></li>{% endif %}
+<li><a href="{{ cv.path | default: '/portfolio/' | relative_url }}">{% if include.icons %}{% include icon.html name='cv' %}{% endif %}CV</a></li>

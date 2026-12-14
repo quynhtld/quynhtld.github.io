@@ -1,0 +1,9 @@
+---
+layout: default
+title: Blogs
+description: Notes by Quynh L. D. Tran.
+---
+<div class="page">
+  <h1>Blogs</h1>
+  {% for post in site.posts %}{% include card.html item=post date=true level=2 %}{% else %}<p>No posts yet.</p>{% endfor %}
+</div>

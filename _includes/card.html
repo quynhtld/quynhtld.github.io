@@ -1,0 +1,11 @@
+{%- assign item = include.item -%}
+{%- assign level = include.level | default: 3 -%}
+<article class="row">
+  {% if item.image %}<a class="frame" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ item.image | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+  <div>
+    <h{{ level }} class="title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h{{ level }}>
+    {% if include.date %}<p class="time"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%-d %B %Y" }}</time></p>{% endif %}
+    {% include tags.html tags=item.tags %}
+    <p>{{ item.description }}</p>
+  </div>
+</article>

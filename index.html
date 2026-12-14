@@ -1,0 +1,50 @@
+---
+layout: default
+home: true
+image: /assets/img/share.jpg
+---
+<section class="intro" data-part>
+  {% if site.photo %}<img class="photo" src="{{ site.photo | relative_url }}" alt="Portrait of {{ site.title }}">{% endif %}
+  <h1>{{ site.title }}</h1>
+  <p class="role">IT student @ University of Science, VNU-HCM</p>
+  <p>Motivated student with strong problem-solving skills, seeking opportunities to foster academic and professional growth.</p>
+  <p>Currently, I am working on building my foundation in mathematics, as well as exploring the intersection between computer vision, computer graphics, and statistics.</p>
+  <ul class="links">{% include links.html icons=true %}</ul>
+</section>
+
+<div class="stage" data-stage hidden>
+  <canvas tabindex="0" role="img" aria-label="Interactive 3D surface estimated from a few measurements. Drag, or use the arrow keys, to rotate it."></canvas>
+  <div class="legend">
+    <p>A surface estimated from a few measurements, shown in coral. The points scatter where the estimate is uncertain. Drag to rotate.</p>
+    <button type="button" data-measure>Add a measurement</button>
+  </div>
+</div>
+
+{% if site.data.portfolio.size > 0 %}
+<section data-part>
+  <h2><span>Portfolio</span></h2>
+  {% for group in site.data.portfolio limit:2 %}
+  <h3>{{ group.section }}</h3>
+  {% include timeline.html entries=group.entries limit=2 %}
+  {% endfor %}
+  <p><a class="more" href="{{ '/portfolio/' | relative_url }}">Full portfolio</a></p>
+</section>
+{% endif %}
+
+{% assign projects = site.projects | sort: 'order' %}
+{% if projects.size > 0 %}
+<section data-part>
+  <h2><span>Projects</span></h2>
+  {% for item in projects limit:3 %}{% include card.html item=item %}{% endfor %}
+  <p><a class="more" href="{{ '/projects/' | relative_url }}">All projects</a></p>
+</section>
+{% endif %}
+
+{% if site.posts.size > 0 %}
+<section data-part>
+  <h2><span>Blogs</span></h2>
+  {% for post in site.posts limit:3 %}{% include card.html item=post date=true %}{% endfor %}
+  <p><a class="more" href="{{ '/blogs/' | relative_url }}">All posts</a></p>
+</section>
+{% endif %}
+<script type="module" src="{{ '/assets/js/stage.js' | relative_url }}"></script>

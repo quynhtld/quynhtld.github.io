@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Before first paint, so a saved theme never flashes.
+    try { const t = localStorage.theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/geologica-var-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/playfair-italic-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/playfair-var-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/mesh.js' | relative_url }}"></script>
+  {% seo %}
+  {% feed_meta %}
+  {% if page.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('main'))"></script>
+  {% endif %}
+</head>
+<body{% if page.home %} class="home"{% endif %}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if page.home %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/portfolio/' | relative_url }}"{% if page.url == '/portfolio/' %} aria-current="page"{% endif %}>Portfolio</a>
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% elsif page.collection == 'projects' %} aria-current="true"{% endif %}>Projects</a>
+      <a href="{{ '/blogs/' | relative_url }}"{% if page.url == '/blogs/' %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="true"{% endif %}>Blogs</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch theme" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M18.4 5.6l-1.1 1.1M6.7 17.3l-1.1 1.1"/></g>
+        <path class="moon" stroke-linejoin="round" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/>
+      </svg>
+    </button>
+  </header>
+  <main id="main">
+{{ content }}
+  </main>
+  <footer>
+    <p>© {{ site.time | date: "%Y" }} {{ site.title }}</p>
+    <ul class="links">
+      {% include links.html %}
+    </ul>
+  </footer>
+</body>
+</html>

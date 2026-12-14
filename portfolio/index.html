@@ -1,0 +1,16 @@
+---
+layout: default
+title: Portfolio
+description: Education, experience, awards and skills of Quynh L. D. Tran.
+---
+<div class="page">
+  <h1>Portfolio</h1>
+  {%- assign cv = site.static_files | where: 'path', '/assets/cv.pdf' | first -%}
+  {% if cv %}<p class="cv"><a class="more" href="{{ cv.path | relative_url }}" download="{{ site.title | slugify }}-cv.pdf">Download full CV (PDF)</a></p>{% endif %}
+  {% for group in site.data.portfolio %}
+  <section class="group">
+    <h2>{{ group.section }}</h2>
+    {% include timeline.html entries=group.entries limit=100 full=true %}
+  </section>
+  {% endfor %}
+</div>

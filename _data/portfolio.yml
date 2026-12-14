@@ -1,0 +1,76 @@
+- section: Education
+  entries:
+    - place: University of Science, Vietnam National University Ho Chi Minh City
+      link: https://en.hcmus.edu.vn
+      logo: /assets/img/hcmus.webp
+      time: 2025 - Present
+      roles:
+        - title: Bachelor of Science, Information Technology
+          time: 2026 – Present
+          note:
+            - Relevant coursework: Fundamentals of Programming, Discrete Mathematics
+            - GPA: X
+        - title: Previous studies, Mathematics (Honors Program)
+          time: 2025 – 2026
+          note:
+            - Relevant coursework: Analysis 1A (A+), Calculus 1A (A), Linear Algebra 1A, Discrete Mathematics 1A
+            - CPA: 8.07/10.0
+    - place: Quang Tri High School
+      link: https://thptquangtri.quangtri.edu.vn/
+      title: High School Diploma
+      time: 2022 – 2025
+      note: Graduate as school valedictorian of blocks D01 and X26 at the High School Graduation Examination in 2025.
+
+- section: Experience
+  entries:
+    - place: PiMA - Projects in Mathematics and Applications
+      link: https://www.facebook.com/pima.vn
+      roles:
+        - title: Vice-Head Organizer
+          time: 10/2026 – Present
+        - title: Vice-Head of External Relations
+          time: 03/2026 – 09/2026
+        - title: High School Student Researcher
+          time: 07/2024
+          note: Collaborated with 3 peers to conduct research on the topic "Duality Theory and Applications" and presented it to fellow participants and invited guests.
+
+    - place: Google Developer Groups On Campus, University of Science, Vietnam National University Ho Chi Minh City
+      link: https://www.facebook.com/gdgoc.hcmus
+      title: Member of Operations
+      time: 10/2026 – Present
+    - place: MaSSP - Mathematics Summer School Program
+      link: https://www.facebook.com/massp.vn
+      title: High School Student Researcher
+      time: 07/2023 – 08/2023
+      note: Collaborated with 2 peers to conduct research on the topic "Matrix Factorization for Collaborative Filtering on the Netflix Prize Dataset" and presented it to fellow participants and invited guests.
+
+- section: Awards
+  entries:
+    - place: Provincial Olympiad in Informatics, Quang Tri Province
+      roles:
+        - title: Second Prize
+          time: 09/2024
+          note:
+            - Participated in non-specialized division and ranked tied for 4th place out of 94 contestants.
+        - title: Consolation Prize
+          time: 09/2023
+          note:
+            - Participated in non-specialized division and ranked tied for 33rd place out of 97 contestants.
+    - place: Provincial Science & Engineering Fair, Quang Tri Province
+      title: Third Prize
+      time: 01/2025
+      note: Conducted an independent research project titled “Deep Learning-Based Prediction of ADHD on Children and Adolescents".
+    - place: Student with 3 Good Criteria title, Quang Tri Province
+      title: Certificate of Merit
+      time: 10/2023
+      note: Recognized by Quang Tri Provincial Youth Union for outstanding achievements in academics, sports, and volunteer work.
+- section: Skills
+  entries:
+    - title: Programming
+      note: Python, C++, LaTeX
+    - title: Libraries
+      note: NumPy, pandas, Matplotlib
+    - title: Tools
+      note: Linux, Git, GitHub, VS Code, Jupyter Notebook, LaTeX
+    - title: Languages
+      note: Vietnamese (native), English (proficient), Chinese (basic)

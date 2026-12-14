@@ -1,0 +1,6 @@
+{%- assign ext = include.src | split: '.' | last | downcase -%}
+<figure{% if include.wide %} class="wide"{% endif %}>
+{% if ext == 'mp4' or ext == 'webm' %}<video src="{{ include.src | relative_url }}" aria-label="{{ include.alt }}" controls loop muted playsinline preload="metadata"></video>
+{% else %}<img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" loading="lazy">{% endif %}
+{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

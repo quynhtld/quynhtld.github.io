@@ -1,0 +1,7 @@
+<li>
+        {% if include.role.time %}<p class="time">{{ include.role.time | replace: ' - ', ' – ' }}</p>{% endif %}
+        <div>
+          <p class="role">{{ include.role.title }}</p>
+          {% include note.html note=include.role.note full=include.full %}
+        </div>
+      </li>

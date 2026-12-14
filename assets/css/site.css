@@ -1,0 +1,258 @@
+/* Graphite and coral. Each colour is light-dark(light theme, dark theme). */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f8, #131418);
+  --ink: light-dark(#1b1c20, #f0f0f2);
+  --soft: light-dark(#585a63, #a9abb5);
+  --panel: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.055));
+  --rim: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.11));
+  --lift: 0 12px 32px light-dark(rgb(40 44 60 / 0.08), rgb(0 0 0 / 0.28));
+  --warm: light-dark(rgb(240 130 105 / 0.24), rgb(214 84 62 / 0.22));
+  --cool: light-dark(rgb(130 150 190 / 0.3), rgb(84 100 150 / 0.38));
+  --line: light-dark(#d3d4da, #34363f);
+  --rest: light-dark(#a9abb4, #5d606b); /* thin line under links, outline of tags */
+  --accent: light-dark(#ad311f, #ff8b73);
+  --coral: light-dark(#d4452d, #ff8b73); /* large titles only: too light for small text */
+  --title: "Playfair", Georgia, serif; /* only the name, section headings and page titles */
+  --display: "Geologica", "Be Vietnam Pro", sans-serif;
+  --body: "Be Vietnam Pro", system-ui, sans-serif;
+  --gutter: clamp(1.15rem, 4vw, 4rem);
+  --head: 4.25rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; scrollbar-color: var(--soft) var(--ground); }
+body { display: flex; flex-direction: column; min-height: 100svh; margin: 0; color: var(--ink); font: 400 1.0625rem/1.65 var(--body); }
+/* Two soft lights behind everything, so the translucent panels have something to show. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(max(60vw, 24rem) max(50vw, 24rem) at 88% 8%, var(--warm), transparent 70%), radial-gradient(max(55vw, 24rem) max(50vw, 24rem) at 5% 95%, var(--cool), transparent 70%); }
+/* A faint net of triangles over the lights, drawn by mesh.js. One solid grey, so the lights never tint it. */
+.mesh { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; color: light-dark(#d2d3db, #353740); pointer-events: none; }
+main { overflow-x: clip; flex: 1; width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: var(--gutter); }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+h1, h2, h3, .name { font-family: var(--display); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+h1, .home main > section > h2 { color: var(--coral); font-family: var(--title); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+/* Italic for the large name, titles and the line under them; post titles and the menu-bar name stay upright. */
+.intro h1, .page > h1, .home main > section > h2, .intro .role, .lead { font-style: italic; }
+h1 { font-size: clamp(2.8rem, 5.4vw, 4.4rem); }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.home main > section > h2 { font-size: clamp(2.4rem, 4.2vw, 3.4rem); }
+.intro h1 { font-size: clamp(2.6rem, 11.5vw, 3.4rem); }
+@media (min-width: 60rem) { .intro h1 { font-size: clamp(3.4rem, 6.1vw, 5.6rem); } }
+h3 { font-size: 1.2rem; }
+ul { padding: 0; list-style: none; }
+a { color: var(--ink); }
+/* Text links: a thin grey line at rest; on hover the menu bar's coral line is drawn from the left and leaves to the right.
+   Small links are coloured like the menu bar: grey, then full ink on hover. They are 44px tall to be easy to tap, so --at lifts the line to 4px under the words, as on titles. */
+.links a, .more, .prose a, .page > p a, .title a {
+  --at: 100%;
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) 100% var(--at) / 0 2px no-repeat, linear-gradient(var(--rest), var(--rest)) 0 var(--at) / 100% 1px no-repeat;
+  transition: background-size 320ms var(--ease-out), color 160ms ease;
+}
+.links a, .more { --at: calc(100% - 15.8px + 0.28em); color: var(--soft); }
+::selection { background: var(--accent); color: var(--ground); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: var(--gutter); top: -5rem; z-index: 3; padding: 0.6rem 1rem; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 0.5rem; }
+.time { color: var(--soft); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; margin-left: 0.35rem; padding: 0 0.38rem; border: 1px solid var(--rest); border-radius: 4px; background: light-dark(rgb(88 90 99 / 0.08), rgb(169 171 181 / 0.05)); color: var(--soft); font: 600 0.6875rem/1.45 var(--body); letter-spacing: 0; vertical-align: 0.18em; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; padding: 0; list-style: none; }
+.tags .tag { margin: 0; }
+.lead + .tags { margin-top: 1rem; }
+.more { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 0.5rem clamp(1rem, 2.4vw, 2rem); min-height: var(--head); padding-inline: max(var(--gutter), (100vw - 88rem) / 2 + var(--gutter)); border-bottom: 1px solid var(--rim); background: color-mix(in srgb, var(--ground) 55%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; transition: color 160ms ease; }
+.top .name { margin-right: auto; color: var(--ink); font: 500 1.6rem/1 var(--title); letter-spacing: -0.01em; }
+.top nav { display: flex; gap: clamp(0.9rem, 2.4vw, 2rem); }
+.top nav a { position: relative; }
+.top nav a[aria-current] { color: var(--ink); }
+.top nav a::after { content: ""; position: absolute; inset: auto 0 0.45rem; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform 320ms var(--ease-out); }
+.top nav a[aria-current]::after { transform: none; }
+.theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; transition: transform 140ms var(--ease-out); }
+.theme[hidden] { display: none; }
+.theme:active { transform: scale(0.94); }
+.theme .sun, .theme.dark .moon { display: none; }
+.theme.dark .sun { display: initial; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
+
+/* Home: text on one side, the 3D points held beside it */
+.home main > section { padding-block: clamp(3rem, 9vh, 6rem); }
+/* Each part's title stays under the header while the part scrolls past, until the next one pushes it out. */
+.home main > section > h2 { position: sticky; top: var(--head); z-index: 1; margin-bottom: 0.8rem; padding-block: 1.1rem 1.5rem; }
+/* The glass behind a pinned title. It reaches past the cards on both sides and fades out there and below, so no edge shows. */
+.home main > section > h2::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background: color-mix(in srgb, var(--ground) 80%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); --sides: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) calc(var(--gutter) * 0.45), #000 var(--gutter), #000 calc(100% - var(--gutter)), rgb(0 0 0 / 0.5) calc(100% - var(--gutter) * 0.45), transparent); -webkit-mask: var(--sides), linear-gradient(#000 72%, transparent); -webkit-mask-composite: source-in; mask: var(--sides), linear-gradient(#000 72%, transparent); mask-composite: intersect; }
+.home main > section > h2 span { display: inline-block; transform-origin: 0 60%; }
+.intro > p { max-width: 36rem; }
+.intro > p + p { margin-top: 0.9rem; }
+.photo { width: clamp(7rem, 20svh, 10.5rem); aspect-ratio: 1; margin-bottom: 1.4rem; border-radius: 50%; object-fit: cover; }
+.intro .role { margin: 0.7rem 0 1.5rem; color: var(--soft); font-family: var(--title); font-size: 1.4rem; line-height: 1.35; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* A coral icon sits in the link's padding, so the line runs under the words only. */
+.links a:has(svg) { position: relative; padding-left: 1.55rem; background-origin: content-box; }
+.links svg { position: absolute; left: 0; top: calc(50% - 9px); color: var(--accent); }
+.intro .links { margin-top: 1rem; }
+.stage[hidden] { display: none; }
+.stage canvas { display: block; width: 100%; height: min(90vw, 26rem); color: light-dark(#33353d, #c9cad2); caret-color: var(--accent); cursor: grab; touch-action: pan-y; }
+.stage canvas:active { cursor: grabbing; }
+.legend { max-width: 30rem; color: var(--soft); font-size: 0.95rem; line-height: 1.55; }
+.legend button { position: relative; min-height: 32px; margin-top: 0.7rem; padding: 0 0.75rem; border: 1px solid var(--accent); border-radius: 6px; background: none; color: var(--accent); font: 600 0.8125rem var(--body); cursor: pointer; transition: transform 140ms var(--ease-out), background-color 160ms ease, color 160ms ease; }
+.legend button::after { content: ""; position: absolute; inset: -7px 0; } /* keeps a 44px touch area */
+.legend button:active { transform: scale(0.97); }
+@media (min-width: 60rem) {
+  .home main { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); }
+  .home main > section { grid-column: 1; }
+  .home main > section:not(.intro) { min-height: calc(100svh - var(--head)); padding-block: 0 22svh; }
+  .home main > section:last-of-type { padding-bottom: 4rem; }
+  .intro { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--head)); }
+  .stage { position: sticky; top: var(--head); grid-column: 2; grid-row: 1 / span 4; display: flex; flex-direction: column; justify-content: center; align-self: start; height: calc(100svh - var(--head)); padding-block: 1rem clamp(2.5rem, 9svh, 6rem); }
+  .stage canvas { flex: 0 1 min(30rem, 56svh); min-height: 0; height: auto; }
+  .legend { transition: opacity 200ms ease, visibility 200ms; }
+  .stage:not([data-at="0"]) .legend { opacity: 0; visibility: hidden; }
+}
+
+/* Glass panels. They blur the net behind them, so it never runs through their text. */
+.row, .home .timeline, .group, footer { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.row, .home .timeline, .group { border: 1px solid var(--rim); border-radius: 16px; background: var(--panel); box-shadow: var(--lift); }
+
+/* Portfolio entries */
+.timeline { margin: 0; }
+.home .timeline { margin: 0.8rem 0 2rem; padding: 0.3rem 1.4rem; }
+.timeline { --when: 9.25rem; --gap: 1.5rem; }
+.timeline > li, .roles > li { display: grid; grid-template-columns: var(--when) minmax(0, 1fr); gap: 0.2rem var(--gap); }
+.timeline > li { padding: 1rem 0; }
+.timeline > li > div, .roles > li > div { grid-column: 2; }
+.timeline > li + li { border-top: 1px solid var(--line); }
+.timeline .time { padding-top: 0.1rem; white-space: nowrap; }
+.logo { display: block; width: 100%; max-width: 9.25rem; height: auto; margin-top: 0.2rem; }
+:root[data-theme="dark"] .logo { filter: brightness(0) invert(0.94); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo { filter: brightness(0) invert(0.94); } }
+/* Roles at a place: each date sits in the time column, beside a dot; a line joins the dots and runs down beside the notes. */
+.roles { grid-column: 1 / -1; margin-top: 0.5rem; }
+.roles > li { --x: calc(var(--when) + var(--gap)); position: relative; }
+.roles > li > div { padding-left: 1.2rem; }
+.roles > li + li { margin-top: 0.8rem; }
+.roles > li::before { content: ""; position: absolute; top: 0.6em; left: var(--x); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.roles > li:not(:last-child)::after, .roles > li:has(.notes)::after { content: ""; position: absolute; top: calc(0.6em + 12px); bottom: calc(-0.8rem - 0.6em + 5px); left: calc(var(--x) + 3px); width: 1px; background: var(--soft); }
+.roles > li:last-child::after { bottom: 0.3rem; }
+.timeline .title { font-weight: 600; }
+/* All sans serif: place in bold, role in italic, dates and bulleted notes in grey. */
+.group h2 { font-size: 1.35rem; }
+.timeline .role { font-style: italic; }
+.notes { margin-top: 0.25rem; padding-left: 0.9rem; list-style: "-  "; color: var(--soft); font-size: 0.95rem; line-height: 1.55; }
+.notes li + li { margin-top: 0.15rem; }
+.timeline > li > div > .notes { padding-left: 2.1rem; }
+/* A single note stands alone, without a dash. */
+.notes li:only-child { margin-left: -0.9rem; list-style: none; }
+
+/* Project and post rows */
+.row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.4rem; align-items: start; padding: 1rem; transition: transform 220ms var(--ease-out); }
+.row + .row { margin-top: 1.2rem; }
+.row + p { margin-top: 1rem; }
+.row > :only-child { grid-column: 1 / -1; }
+.row .title { line-height: 1.4; }
+.row .time { margin-top: 0.3rem; }
+.row div > p:last-child { margin-top: 0.45rem; max-width: 60ch; color: var(--soft); }
+.frame { display: block; overflow: hidden; border-radius: 8px; background: var(--panel); aspect-ratio: 3 / 2; }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
+
+/* Portfolio, Blogs and Projects pages */
+.page { max-width: 62rem; padding-block: clamp(2.5rem, 7vh, 5rem); }
+.page > h1 { margin-bottom: clamp(1.8rem, 4vh, 3rem); }
+.cv { margin: -1.2rem 0 1.6rem; }
+.page .row h2 { font-size: 1.35rem; }
+.group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1.5rem; padding: 1.4rem 1.6rem; }
+.group + .group { margin-top: 1.2rem; }
+.group .timeline { margin-block: -0.9rem; }
+
+/* A project or a post */
+.entry { padding-block: clamp(2.5rem, 7vh, 5rem); }
+.entry > header, .prose { max-width: 43rem; margin-inline: auto; }
+.entry h1 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); line-height: 1.1; }
+.lead { margin-top: 1rem; color: var(--soft); font-family: var(--title); font-size: 1.45rem; line-height: 1.4; }
+.entry .time, .entry header .links { margin-top: 0.8rem; }
+.cover { width: 100%; max-width: 64rem; margin: 2.4rem auto 0; border-radius: 8px; }
+.prose { margin-top: 2.4rem; }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { margin-top: 2.2em; font-size: 1.55rem; }
+.prose h3 { margin-top: 1.9em; }
+.prose h2 + *, .prose h3 + * { margin-top: 0.7em; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose ul { list-style: disc; }
+.prose li + li { margin-top: 0.4em; }
+.prose blockquote { margin-inline: 0; padding: 1rem 1.3rem; border-radius: 8px; background: var(--panel); }
+.prose pre, .prose table, .katex-display { overflow-x: auto; overflow-y: hidden; }
+.prose pre { padding: 1.1rem 1.3rem; border-radius: 8px; background: var(--panel); font-size: 0.9rem; line-height: 1.6; }
+.prose :not(pre) > code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--panel); font-size: 0.9em; }
+.prose table { display: block; border-collapse: collapse; }
+.prose th, .prose td { padding: 0.5rem 1.2rem 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
+.prose img, .prose video { width: 100%; border-radius: 8px; }
+.prose figure { margin-block: 2.2em; }
+.prose .wide { width: min(64rem, 100vw - 2 * var(--gutter) - 1rem); margin-left: 50%; transform: translateX(-50%); }
+.prose figcaption { margin-top: 0.7rem; color: var(--soft); font-size: 0.95rem; line-height: 1.55; }
+.highlight .k, .highlight .kn, .highlight .ow, .highlight .o { color: var(--accent); }
+.highlight .c, .highlight .c1 { color: var(--soft); }
+
+/* Footer: small on purpose */
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 2rem; padding: 0.9rem max(var(--gutter), (100vw - 88rem) / 2 + var(--gutter)); border-top: 1px solid var(--rim); background: var(--panel); font-size: 0.95rem; }
+footer p { color: var(--soft); }
+
+/* Motion between parts of Home: the next title arrives large and settles into place, its contents rise after it.
+   Tied to scroll position by the browser; where unsupported, everything is simply in place. */
+@supports (animation-timeline: view()) {
+  .home main > section:not(.intro) { view-timeline: --part; }
+  .home main > section > h2::before { animation: back linear both; animation-timeline: --part; animation-range: entry 88% entry 98%; } /* only needed once pinned */
+  @media (prefers-reduced-motion: no-preference) {
+    .home main > section:not(.intro) > h2 span { animation: arrive linear both; animation-timeline: --part; animation-range: entry 10% entry 92%; }
+    .home main > section:not(.intro) > :not(h2) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    .home .frame { animation: open linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  }
+}
+@keyframes arrive { from { transform: scale(1.75); } }
+@keyframes back { from { opacity: 0; } }
+@keyframes rise { from { translate: 0 4rem; opacity: 0.1; } }
+@keyframes open { from { clip-path: inset(18% 22% 18% 0 round 8px); } to { clip-path: inset(0 round 8px); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .top nav a:hover { color: var(--ink); }
+  .row:hover { transform: translateY(-2px); }
+  .row:hover .frame img { transform: scale(1.025); }
+  .links a:hover, .more:hover, .prose a:hover, .page > p a:hover, .title a:hover { background-size: 100% 2px, 100% 1px; background-position: 0 var(--at); }
+  .links a:hover, .more:hover { color: var(--ink); }
+  .top nav a:hover::after { transform: none; transform-origin: left; }
+  .legend button:hover { background-color: var(--accent); color: var(--ground); }
+}
+@media (max-width: 44rem) {
+  .top { position: static; flex-wrap: wrap; padding-block: 0.4rem; }
+  .home main > section > h2 { top: 0; }
+  .top .theme { order: 1; }
+  .top nav { order: 2; width: 100%; justify-content: space-between; gap: 0.25rem; font-size: clamp(0.84rem, 4.1vw, 0.98rem); }
+  .row, .group, .timeline > li, .roles > li { grid-template-columns: minmax(0, 1fr); }
+  .timeline > li > div, .roles > li > div { grid-column: 1; }
+  .roles > li { --x: 0px; padding-left: 1.2rem; }
+  .logo { margin-bottom: 0.5rem; }
+  .roles > li > div { padding-left: 0; }
+  .row { gap: 0.9rem; }
+  .group { gap: 0.4rem; }
+  .group .timeline { margin-top: 0; }
+  .group { padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .row, .frame img, .theme, .legend button, .links a, .more, .prose a, .page > p a, .title a, .top nav a::after { transition: none; }
+  .row:hover, .row:hover .frame img { transform: none; }
+}
+@media (forced-colors: active) { .links a, .more, .prose a, .page > p a, .title a { text-decoration: underline; } }
+@media (prefers-reduced-transparency: reduce) { .top, .home main > section > h2::before { background: var(--ground); } }
+/* Short laptop windows: keep the whole introduction in view. */
+@media (min-width: 60rem) and (max-height: 46rem) {
+  .home main > .intro { padding-block: 1rem; }
+  .intro .photo { width: 6.5rem; margin-bottom: 0.9rem; }
+  .intro .role { margin-bottom: 1rem; }
+  .intro .links { margin-top: 0.4rem; }
+}
