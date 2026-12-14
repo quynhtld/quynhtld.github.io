@@ -46,12 +46,13 @@ ul { padding: 0; list-style: none; }
 a { color: var(--ink); }
 /* Text links: a thin grey line at rest; on hover the menu bar's coral line is drawn from the left and leaves to the right.
    Small links are coloured like the menu bar: grey, then full ink on hover. They are 44px tall to be easy to tap, so --at lifts the line to 4px under the words, as on titles. */
-.links a, .more, .prose a, .page > p a, .title a {
+.links a, .more, .prose a, .page > p a, .title a, .notes a {
   --at: 100%;
   text-decoration: none;
   background: linear-gradient(var(--accent), var(--accent)) 100% var(--at) / 0 2px no-repeat, linear-gradient(var(--rest), var(--rest)) 0 var(--at) / 100% 1px no-repeat;
   transition: background-size 320ms var(--ease-out), color 160ms ease;
 }
+.notes a { color: inherit; }
 .links a, .more { --at: calc(100% - 15.8px + 0.28em); color: var(--soft); }
 ::selection { background: var(--accent); color: var(--ground); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -147,8 +148,8 @@ a { color: var(--ink); }
 .notes { margin-top: 0.25rem; padding-left: 0.9rem; list-style: "-  "; color: var(--soft); font-size: 0.95rem; line-height: 1.55; }
 .notes li + li { margin-top: 0.15rem; }
 .timeline > li > div > .notes { padding-left: 2.1rem; }
-/* A single note stands alone, without a dash. */
-.notes li:only-child { margin-left: -0.9rem; list-style: none; }
+/* A single note has no dash, but its words start where the dashed ones do. */
+.notes li:only-child { list-style: none; }
 
 /* Project and post rows */
 .row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.4rem; align-items: start; padding: 1rem; transition: transform 220ms var(--ease-out); }
@@ -222,8 +223,8 @@ footer p { color: var(--soft); }
   .top nav a:hover { color: var(--ink); }
   .row:hover { transform: translateY(-2px); }
   .row:hover .frame img { transform: scale(1.025); }
-  .links a:hover, .more:hover, .prose a:hover, .page > p a:hover, .title a:hover { background-size: 100% 2px, 100% 1px; background-position: 0 var(--at); }
-  .links a:hover, .more:hover { color: var(--ink); }
+  .links a:hover, .more:hover, .prose a:hover, .page > p a:hover, .title a:hover, .notes a:hover { background-size: 100% 2px, 100% 1px; background-position: 0 var(--at); }
+  .links a:hover, .more:hover, .notes a:hover { color: var(--ink); }
   .top nav a:hover::after { transform: none; transform-origin: left; }
   .legend button:hover { background-color: var(--accent); color: var(--ground); }
 }
@@ -244,10 +245,10 @@ footer p { color: var(--soft); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .row, .frame img, .theme, .legend button, .links a, .more, .prose a, .page > p a, .title a, .top nav a::after { transition: none; }
+  .row, .frame img, .theme, .legend button, .links a, .more, .prose a, .page > p a, .title a, .notes a, .top nav a::after { transition: none; }
   .row:hover, .row:hover .frame img { transform: none; }
 }
-@media (forced-colors: active) { .links a, .more, .prose a, .page > p a, .title a { text-decoration: underline; } }
+@media (forced-colors: active) { .links a, .more, .prose a, .page > p a, .title a, .notes a { text-decoration: underline; } }
 @media (prefers-reduced-transparency: reduce) { .top, .home main > section > h2::before { background: var(--ground); } }
 /* Short laptop windows: keep the whole introduction in view. */
 @media (min-width: 60rem) and (max-height: 46rem) {

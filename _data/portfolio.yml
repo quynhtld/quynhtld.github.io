@@ -32,21 +32,27 @@
           time: 03/2026 – 09/2026
         - title: High School Student Researcher
           time: 07/2024
-          note: Collaborated with 3 peers to conduct research on the topic "Duality Theory and Applications" and presented it to fellow participants and invited guests.
+          note: Collaborated with 3 peers to conduct research on the topic <a href="https://drive.google.com/file/d/15TCGC1dz9yCDUHTaJtmBiAu-fOLzXQQV/view?usp=sharing">"Duality Theory and Applications"</a> and presented it to fellow participants and invited guests.
 
     - place: Google Developer Groups On Campus, University of Science, Vietnam National University Ho Chi Minh City
       link: https://www.facebook.com/gdgoc.hcmus
       title: Member of Operations
       time: 10/2026 – Present
+    - place: Quang Tri High School's Olympia Club
+      link: https://www.facebook.com/chinhphucdinhcaoqt
+      title: President
+      time: 09/2024 – 03/2025
+      note: 
+        - Organized the school-wide general knowledge competition with 80+ participants and mentored 5+ juniors in preparation for provincial and national quiz shows.
     - place: MaSSP - Mathematics Summer School Program
       link: https://www.facebook.com/massp.vn
       title: High School Student Researcher
       time: 07/2023 – 08/2023
-      note: Collaborated with 2 peers to conduct research on the topic "Matrix Factorization for Collaborative Filtering on the Netflix Prize Dataset" and presented it to fellow participants and invited guests.
+      note: Collaborated with 2 peers to conduct research on the topic <a href="https://drive.google.com/file/d/1ou8RJ3tl9dcosu8if4DZM_PNlNypo8Ac/view?usp=sharing">"Matrix Factorization for Collaborative Filtering on the Netflix Prize Dataset"</a> and presented it to fellow participants and invited guests.
 
 - section: Awards
   entries:
-    - place: Provincial Olympiad in Informatics, Quang Tri Province
+    - place: Provincial Olympiad in Informatics, Quang Tri Department of Education and Training
       roles:
         - title: Second Prize
           time: 09/2024
@@ -56,14 +62,18 @@
           time: 09/2023
           note:
             - Participated in non-specialized division and ranked tied for 33rd place out of 97 contestants.
-    - place: Provincial Science & Engineering Fair, Quang Tri Province
+    - place: Provincial Science & Engineering Fair, Quang Tri Department of Education and Training
       title: Third Prize
       time: 01/2025
       note: Conducted an independent research project titled “Deep Learning-Based Prediction of ADHD on Children and Adolescents".
-    - place: Student with 3 Good Criteria title, Quang Tri Province
+    - place: Student with 3 Good Criteria title, Quang Tri Provincial Youth Union
       title: Certificate of Merit
       time: 10/2023
       note: Recognized by Quang Tri Provincial Youth Union for outstanding achievements in academics, sports, and volunteer work.
+    - place: Road to Mount Olympia, Vietnam Television
+      title: Third Prize, Weekly round
+      time: 03/2025
+      note: Serve as the school's sole representative to participate in the weekly round of the national quiz show "Road to Mount Olympia", earning Third Prize overall.
 - section: Skills
   entries:
     - title: Programming
