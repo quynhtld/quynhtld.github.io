@@ -14,7 +14,7 @@ scholar:
 author:
   name: Quynh L. D. Tran
 
-permalink: /blogs/:title/
+permalink: /blog/:title/
 collections:
   projects:
     output: true

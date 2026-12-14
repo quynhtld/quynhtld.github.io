@@ -8,13 +8,16 @@
     try { const t = localStorage.theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
   </script>
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/be-vietnam-pro-400-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/geologica-var-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/playfair-italic-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/playfair-var-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-  <script type="module" src="{{ '/assets/js/theme.js' | relative_url }}"></script>
-  <script type="module" src="{{ '/assets/js/mesh.js' | relative_url }}"></script>
+  <script type="module" blocking="render" src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script type="module" blocking="render" src="{{ '/assets/js/mesh.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/nav.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/pin.js' | relative_url }}"></script>
   {% seo %}
   {% feed_meta %}
   {% if page.math %}
@@ -31,7 +34,7 @@
       <a href="{{ '/' | relative_url }}"{% if page.home %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/portfolio/' | relative_url }}"{% if page.url == '/portfolio/' %} aria-current="page"{% endif %}>Portfolio</a>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% elsif page.collection == 'projects' %} aria-current="true"{% endif %}>Projects</a>
-      <a href="{{ '/blogs/' | relative_url }}"{% if page.url == '/blogs/' %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="true"{% endif %}>Blogs</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="true"{% endif %}>Blog</a>
     </nav>
     <button class="theme" type="button" aria-label="Switch theme" hidden>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">

@@ -23,12 +23,13 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--ground); scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; scrollbar-color: var(--soft) var(--ground); }
+html { background: var(--ground); scrollbar-gutter: stable; scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; scrollbar-color: var(--soft) var(--ground); }
 body { display: flex; flex-direction: column; min-height: 100svh; margin: 0; color: var(--ink); font: 400 1.0625rem/1.65 var(--body); }
 /* Two soft lights behind everything, so the translucent panels have something to show. */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(max(60vw, 24rem) max(50vw, 24rem) at 88% 8%, var(--warm), transparent 70%), radial-gradient(max(55vw, 24rem) max(50vw, 24rem) at 5% 95%, var(--cool), transparent 70%); }
 /* A faint net of triangles over the lights, drawn by mesh.js. One solid grey, so the lights never tint it. */
 .mesh { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; color: light-dark(#d2d3db, #353740); pointer-events: none; }
+main:focus { outline: none; }
 main { overflow-x: clip; flex: 1; width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: var(--gutter); }
 img, video { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, figure { margin: 0; }
@@ -79,14 +80,16 @@ a { color: var(--ink); }
 .theme:active { transform: scale(0.94); }
 .theme .sun, .theme.dark .moon { display: none; }
 .theme.dark .sun { display: initial; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
 
 /* Home: text on one side, the 3D points held beside it */
 .home main > section { padding-block: clamp(3rem, 9vh, 6rem); }
 /* Each part's title stays under the header while the part scrolls past, until the next one pushes it out. */
 .home main > section > h2 { position: sticky; top: var(--head); z-index: 1; margin-bottom: 0.8rem; padding-block: 1.1rem 1.5rem; }
-/* The glass behind a pinned title. It reaches past the cards on both sides and fades out there and below, so no edge shows. */
-.home main > section > h2::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background: color-mix(in srgb, var(--ground) 80%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); --sides: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) calc(var(--gutter) * 0.45), #000 var(--gutter), #000 calc(100% - var(--gutter)), rgb(0 0 0 / 0.5) calc(100% - var(--gutter) * 0.45), transparent); -webkit-mask: var(--sides), linear-gradient(#000 72%, transparent); -webkit-mask-composite: source-in; mask: var(--sides), linear-gradient(#000 72%, transparent); mask-composite: intersect; }
+/* The glass behind a pinned title. It reaches past the cards on both sides and fades out there and below, so no edge shows.
+   pin.js marks the title once it is held in place; before that there is nothing to cover. */
+.home main > section > h2.pinned::before { opacity: 1; }
+.home main > section > h2::before { opacity: 0; transition: opacity 160ms ease; content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background: color-mix(in srgb, var(--ground) 80%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); --sides: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) calc(var(--gutter) * 0.45), #000 var(--gutter), #000 calc(100% - var(--gutter)), rgb(0 0 0 / 0.5) calc(100% - var(--gutter) * 0.45), transparent); -webkit-mask: var(--sides), linear-gradient(#000 72%, transparent); -webkit-mask-composite: source-in; mask: var(--sides), linear-gradient(#000 72%, transparent); mask-composite: intersect; }
 .home main > section > h2 span { display: inline-block; transform-origin: 0 60%; }
 .intro > p { max-width: 36rem; }
 .intro > p + p { margin-top: 0.9rem; }
@@ -162,7 +165,7 @@ a { color: var(--ink); }
 .frame { display: block; overflow: hidden; border-radius: 8px; background: var(--panel); aspect-ratio: 3 / 2; }
 .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
 
-/* Portfolio, Blogs and Projects pages */
+/* Portfolio, Blog and Projects pages */
 .page { max-width: 62rem; padding-block: clamp(2.5rem, 7vh, 5rem); }
 .page > h1 { margin-bottom: clamp(1.8rem, 4vh, 3rem); }
 .cv { margin: -1.2rem 0 1.6rem; }
@@ -207,7 +210,6 @@ footer p { color: var(--soft); }
    Tied to scroll position by the browser; where unsupported, everything is simply in place. */
 @supports (animation-timeline: view()) {
   .home main > section:not(.intro) { view-timeline: --part; }
-  .home main > section > h2::before { animation: back linear both; animation-timeline: --part; animation-range: entry 88% entry 98%; } /* only needed once pinned */
   @media (prefers-reduced-motion: no-preference) {
     .home main > section:not(.intro) > h2 span { animation: arrive linear both; animation-timeline: --part; animation-range: entry 10% entry 92%; }
     .home main > section:not(.intro) > :not(h2) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
@@ -215,7 +217,6 @@ footer p { color: var(--soft); }
   }
 }
 @keyframes arrive { from { transform: scale(1.75); } }
-@keyframes back { from { opacity: 0; } }
 @keyframes rise { from { translate: 0 4rem; opacity: 0.1; } }
 @keyframes open { from { clip-path: inset(18% 22% 18% 0 round 8px); } to { clip-path: inset(0 round 8px); } }
 

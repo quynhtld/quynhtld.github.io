@@ -42,9 +42,9 @@ image: /assets/img/share.jpg
 
 {% if site.posts.size > 0 %}
 <section data-part>
-  <h2><span>Blogs</span></h2>
+  <h2><span>Blog</span></h2>
   {% for post in site.posts limit:3 %}{% include card.html item=post date=true %}{% endfor %}
-  <p><a class="more" href="{{ '/blogs/' | relative_url }}">All posts</a></p>
+  <p><a class="more" href="{{ '/blog/' | relative_url }}">All posts</a></p>
 </section>
 {% endif %}
 <script type="module" src="{{ '/assets/js/stage.js' | relative_url }}"></script>

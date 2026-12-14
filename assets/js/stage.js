@@ -113,7 +113,7 @@ void main() {
   gl_FragColor = vec4(mix(ink, accent, vMark) * a, a);
 }`;
 
-function start(stage) {
+function start(stage, seen) {
   const canvas = stage.querySelector('canvas');
   const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true });
   if (!gl) return; // the stage stays hidden and the text stands alone
@@ -166,7 +166,7 @@ function start(stage) {
   const parts = [...document.querySelectorAll('[data-part]')];
   const rest = [[0.5, 0.42], [0.42, 0.34], [0.5, 0.3], [-0.35, 0.06]]; // resting view of each shape
   const wide = matchMedia('(min-width: 60rem)');
-  let target = 0, at = 0, gather = still.matches ? 0 : 1, last = 0, frame = 0;
+  let target = 0, at = 0, gather = still.matches || seen ? 0 : 1, last = 0, frame = 0;
   let drag = [0, 0], dragShown = [0, 0], held = null;
 
   const wake = () => { frame ||= requestAnimationFrame(draw); };
@@ -232,13 +232,26 @@ function start(stage) {
   });
 
   canvas.addEventListener('webglcontextlost', () => { stage.hidden = true; });
-  addEventListener('scroll', scrolled, { passive: true });
-  addEventListener('themechange', themed);
-  new ResizeObserver(resized).observe(canvas);
+  const done = new AbortController(), { signal } = done;
+  addEventListener('scroll', scrolled, { passive: true, signal });
+  addEventListener('themechange', themed, { signal });
+  const sized = new ResizeObserver(resized);
+  sized.observe(canvas);
+  addEventListener('pagechange', () => { // Home was left: free the graphics memory
+    if (stage.isConnected) return;
+    done.abort(); sized.disconnect(); cancelAnimationFrame(frame); frame = -1;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }, { signal });
   themed();
 }
 
-if (typeof document !== 'undefined') {
-  const stage = document.querySelector('[data-stage]');
-  if (stage) start(stage);
+/** Start the points on the page, once. nav.js calls this when Home is opened again. */
+export function open() {
+  const stage = document.querySelector('[data-stage]:not([data-on])');
+  if (!stage) return;
+  stage.dataset.on = '';
+  let seen = false; // the points gather once per visit, not each time Home opens
+  try { seen = !!sessionStorage.gathered; sessionStorage.gathered = 1; } catch {}
+  start(stage, seen);
 }
+if (typeof document !== 'undefined') open();
